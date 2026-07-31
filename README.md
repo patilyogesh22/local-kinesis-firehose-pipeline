@@ -5,15 +5,22 @@ A cost-conscious learning project that demonstrates an end-to-end AWS-style stre
 ## Architecture
 
 ```mermaid
-flowchart LR
-    A[Python Sales Producer] --> B[Moto Kinesis Data Stream]
-    B --> C[Multi-Shard Python Consumer]
-    C --> D[Local Firehose-Style Buffer]
-    D --> E[GZIP JSON Lines Delivery]
-    E --> F[Amazon S3]
-    F --> G[S3 Inspection and Sales Summary]
-```
+graph TD
+    A["Python Sales Producer"]
+    B["Local Kinesis Data Streams (Moto)"]
+    C["Multi-Shard Python Consumer"]
+    D["Local Firehose-Style Buffer"]
+    E["GZIP and JSON Lines Processing"]
+    F["Amazon S3"]
+    G["S3 Inspection and Sales Summary"]
 
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
 ## What the project demonstrates
 
 - A two-shard Kinesis data stream running locally with Moto
