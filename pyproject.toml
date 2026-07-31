@@ -1,0 +1,10 @@
+[project]
+name = "kinesis-tutorial"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.43.59",
+    "moto[server]>=5.2.2",
+]

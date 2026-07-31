@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+
+.env
+checkpoints/
+failed_records/
+logs/
+
+.vscode/
+.idea/
